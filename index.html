@@ -4,16 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b2852">
-  <title>Navidad AR 4.0 | Departamento de Sistemas GMPPP</title>
+  <title>Prueba WebAR - 1 Marcador</title>
 
-  <!-- Librerías -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
   <style>
     :root {
       --azul: #0b2852;
-      --azul2: #16477f;
       --celeste: #65c8ff;
       --dorado: #ffd36a;
       --blanco: #fff;
@@ -31,7 +29,6 @@
       color: var(--blanco);
     }
 
-    /* Asegura que el video de la cámara de MindAR quede visible detrás del canvas 3D */
     video {
       position: fixed !important;
       top: 0 !important;
@@ -69,72 +66,35 @@
     }
 
     .welcome-card {
-      width: min(100%, 440px);
-      padding: 28px 22px;
+      width: min(100%, 420px);
+      padding: 24px 20px;
       border: 1px solid #6ccaff66;
-      border-radius: 24px;
+      border-radius: 20px;
       background: #09234beF;
-      box-shadow: 0 18px 60px #0008;
-    }
-
-    .brand {
-      color: var(--celeste);
-      font-size: 12px;
-      letter-spacing: 2px;
-      font-weight: 800;
-    }
-
-    h1 {
-      margin: 10px 0 8px;
-      font-size: clamp(28px, 8vw, 40px);
-      line-height: 1.05;
-    }
-
-    .subtitle {
-      color: #d7eaff;
-      line-height: 1.5;
-      font-size: 15px;
-    }
-
-    .tree {
-      font-size: 54px;
-      margin: 6px 0;
     }
 
     button {
       border: 0;
-      border-radius: 14px;
-      padding: 13px 16px;
+      border-radius: 12px;
+      padding: 12px 16px;
       font-weight: 800;
       cursor: pointer;
       color: var(--azul);
       background: var(--dorado);
-      font-size: 15px;
-    }
-
-    button:disabled {
-      opacity: .45;
-      cursor: not-allowed;
+      font-size: 14px;
     }
 
     .primary {
       width: 100%;
-      margin-top: 16px;
-      background: var(--celeste);
-    }
-
-    .small-note {
-      color: #b8d2ee;
-      font-size: 12px;
-      line-height: 1.45;
       margin-top: 14px;
+      background: var(--celeste);
     }
 
     #hud {
       display: none;
       position: fixed;
       z-index: 15;
-      top: max(12px, env(safe-area-inset-top));
+      top: 12px;
       left: 12px;
       right: 12px;
       pointer-events: none;
@@ -144,25 +104,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       padding: 10px 13px;
-      border-radius: 15px;
+      border-radius: 14px;
       background: #09234beF;
       border: 1px solid #65c8ff66;
-      box-shadow: 0 5px 20px #0005;
-    }
-
-    .hud-brand {
-      font-size: 11px;
-      color: var(--celeste);
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    #status {
       font-size: 12px;
-      color: #e8f4ff;
-      text-align: right;
     }
 
     #panel {
@@ -171,64 +117,11 @@
       z-index: 16;
       left: 12px;
       right: 12px;
-      bottom: max(12px, env(safe-area-inset-bottom));
-      padding: 16px;
-      border-radius: 20px;
+      bottom: 12px;
+      padding: 14px;
+      border-radius: 16px;
       background: #09234bf2;
       border: 1px solid #65c8ff77;
-      box-shadow: 0 8px 28px #0008;
-      text-align: center;
-    }
-
-    #panel h2 {
-      margin: 0 0 7px;
-      font-size: 21px;
-    }
-
-    #message {
-      margin: 0 0 13px;
-      color: #e4f1ff;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-
-    .actions button {
-      font-size: 13px;
-      padding: 12px 8px;
-    }
-
-    #btn-speech { background: var(--celeste); }
-    #btn-surprise { background: var(--dorado); }
-
-    #surprise {
-      display: none;
-      margin: 12px 0 0;
-      color: var(--dorado);
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    #help {
-      display: none;
-      position: fixed;
-      z-index: 17;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 180px;
-      width: max-content;
-      max-width: calc(100% - 30px);
-      background: #06172eeF;
-      color: white;
-      border: 1px solid #ffffff55;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12px;
       text-align: center;
     }
 
@@ -237,91 +130,44 @@
       position: fixed;
       z-index: 30;
       inset: 0;
-      padding: 28px;
+      padding: 24px;
       background: #07172eF5;
       align-items: center;
       justify-content: center;
       text-align: center;
     }
-
-    #error .box { max-width: 420px; }
-    #error h2 { color: #ffcf75; }
-
-    @media (max-height: 650px) {
-      #panel { padding: 11px; }
-      #panel h2 { font-size: 18px; }
-      #message { margin-bottom: 8px; font-size: 12px; }
-      .actions button { padding: 9px 6px; }
-    }
   </style>
 </head>
-
 <body>
 
-  <!-- BIENVENIDA -->
   <div id="welcome" class="screen">
     <div class="welcome-card">
-      <div class="brand">DEPARTAMENTO DE SISTEMAS GAMP</div>
-      <div class="tree">🎄</div>
-      <h1>
-        NAVIDAD<br>
-        <span style="color:#65c8ff">AR 4.0</span>
-      </h1>
-      <p class="subtitle">
-        ¡Escanea la magia! Apunta la cámara a cualquiera
-        de los cinco adornos navideños y descubre una
-        sorpresa en realidad aumentada.
-      </p>
-      <button id="start" class="primary">
-        📷 INICIAR EXPERIENCIA
-      </button>
-      <p class="small-note">
-        Se necesita permitir el acceso a la cámara.
-        Abre esta página mediante HTTPS o localhost y utiliza
-        un navegador móvil actualizado.
-      </p>
+      <h2>PRUEBA WEBAR (1 MARCADOR)</h2>
+      <p>Apunta al marcador índice 0 para probar el modelo 3D.</p>
+      <button id="start" class="primary">📷 INICIAR CÁMARA</button>
     </div>
   </div>
 
-  <!-- INFORMACIÓN SUPERIOR -->
   <div id="hud">
     <div class="hud-bar">
-      <div>
-        <div class="hud-brand">NAVIDAD AR 4.0</div>
-        <div style="font-size:12px">Departamento de Sistemas</div>
-      </div>
-      <div id="status">Buscando adornos…</div>
+      <strong>NAVIDAD AR - PRUEBA</strong>
+      <span id="status">Buscando marcador 0…</span>
     </div>
   </div>
 
-  <!-- PANEL INTERACTIVO -->
   <div id="panel">
-    <h2 id="title">🎄 ¡Imagen reconocida!</h2>
-    <p id="message">Descubre el saludo navideño.</p>
-    <div class="actions">
-      <button id="btn-speech" disabled>🔊 Escuchar saludo</button>
-      <button id="btn-surprise" disabled>🎁 Sorpresa</button>
-    </div>
-    <p id="surprise"></p>
+    <h3 id="title">🎅 ¡Marcador 0 reconocido!</h3>
+    <p id="message">Modelo santa.glb activo.</p>
   </div>
 
-  <div id="help">
-    Mueve lentamente el teléfono para encontrar un adorno.
-  </div>
-
-  <!-- MENSAJE DE ERROR -->
   <div id="error">
-    <div class="box">
-      <h2>No se pudo iniciar la cámara</h2>
-      <p id="error-text">
-        Verifica los permisos de cámara y que la página
-        esté publicada mediante HTTPS o localhost.
-      </p>
-      <button onclick="location.reload()">Volver a intentar</button>
+    <div>
+      <h2>Error al iniciar</h2>
+      <p id="error-text"></p>
+      <button onclick="location.reload()">Reintentar</button>
     </div>
   </div>
 
-  <!-- ESCENA DE REALIDAD AUMENTADA -->
   <a-scene
     id="ar-scene"
     mindar-image="
@@ -340,239 +186,64 @@
     device-orientation-permission-ui="enabled: false"
     loading-screen="enabled: false">
 
-    <!-- MODELOS 3D -->
     <a-assets timeout="20000">
       <a-asset-item id="model-santa" src="./modelos/santa.glb"></a-asset-item>
-      <a-asset-item id="model-reno" src="./modelos/reno.glb"></a-asset-item>
-      <a-asset-item id="model-arbol" src="./modelos/arbol.glb"></a-asset-item>
-      <a-asset-item id="model-regalo" src="./modelos/regalo.glb"></a-asset-item>
-      <a-asset-item id="model-muneco" src="./modelos/muneco.glb"></a-asset-item>
     </a-assets>
 
-    <!-- CÁMARA -->
+    <a-light type="ambient" intensity="1.6"></a-light>
+    <a-light type="directional" position="0 2 2" intensity="1.2"></a-light>
+
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- MARCADOR 1: PAPÁ NOEL -->
-    <a-entity mindar-image-target="targetIndex: 0">
+    <a-entity id="target-0" mindar-image-target="targetIndex: 0">
       <a-gltf-model
         src="#model-santa"
         position="0 0 0"
         rotation="0 0 0"
-        scale="0.5 0.5 0.5"
-        animation="
-          property: position;
-          from: 0 0 0;
-          to: 0 0.12 0;
-          dir: alternate;
-          dur: 1200;
-          loop: true;
-          easing: easeInOutSine">
+        scale="0.5 0.5 0.5">
       </a-gltf-model>
     </a-entity>
-
-    <!-- MARCADOR 2: RENO -->
-    <a-entity mindar-image-target="targetIndex: 1">
-      <a-gltf-model
-        src="#model-reno"
-        position="0 0 0"
-        rotation="0 0 0"
-        scale="0.5 0.5 0.5"
-        animation="
-          property: rotation;
-          from: 0 -8 0;
-          to: 0 8 0;
-          dir: alternate;
-          dur: 1600;
-          loop: true;
-          easing: easeInOutSine">
-      </a-gltf-model>
-    </a-entity>
-
-    <!-- MARCADOR 3: ÁRBOL -->
-    <a-entity mindar-image-target="targetIndex: 2">
-      <a-gltf-model
-        src="#model-arbol"
-        position="0 0 0"
-        rotation="0 0 0"
-        scale="0.5 0.5 0.5"
-        animation="
-          property: rotation;
-          from: 0 -4 0;
-          to: 0 4 0;
-          dir: alternate;
-          dur: 2200;
-          loop: true">
-      </a-gltf-model>
-    </a-entity>
-
-    <!-- MARCADOR 4: REGALO -->
-    <a-entity mindar-image-target="targetIndex: 3">
-      <a-gltf-model
-        src="#model-regalo"
-        position="0 0 0"
-        rotation="0 0 0"
-        scale="0.5 0.5 0.5"
-        animation="
-          property: scale;
-          from: 0.46 0.46 0.46;
-          to: 0.54 0.54 0.54;
-          dir: alternate;
-          dur: 1000;
-          loop: true">
-      </a-gltf-model>
-    </a-entity>
-
-    <!-- MARCADOR 5: MUÑECO -->
-    <a-entity mindar-image-target="targetIndex: 4">
-      <a-gltf-model
-        src="#model-muneco"
-        position="0 0 0"
-        rotation="0 0 0"
-        scale="0.5 0.5 0.5"
-        animation="
-          property: position;
-          from: 0 0 0;
-          to: 0 0.10 0;
-          dir: alternate;
-          dur: 1400;
-          loop: true">
-      </a-gltf-model>
-    </a-entity>
-
   </a-scene>
 
   <script>
-    const experiencias = [
-      {
-        titulo: "🎅 ¡Llegó Papá Noel!",
-        mensaje: "Desde el Departamento de Sistemas les deseamos una Feliz Navidad, llena de alegría, paz y unión familiar.",
-        sorpresa: "✨ Que la magia de estas fiestas ilumine sus hogares y que el nuevo año llegue con grandes oportunidades."
-      },
-      {
-        titulo: "🦌 ¡Rodolfo está aquí!",
-        mensaje: "¡Ho, ho, ho! Que nunca falten motivos para sonreír y compartir. ¡Felices fiestas!",
-        sorpresa: "🔴 Dato navideño: hasta la nariz más pequeña puede iluminar el camino de todo un equipo."
-      },
-      {
-        titulo: "🎄 La magia del árbol",
-        mensaje: "Que la luz de la Navidad renueve la esperanza y nos inspire a construir un año mejor.",
-        sorpresa: "⭐ Que cada nuevo proyecto florezca con creatividad, colaboración e innovación."
-      },
-      {
-        titulo: "🎁 ¡Un regalo para ti!",
-        mensaje: "La tecnología nos conecta, pero el compromiso y la colaboración nos hacen avanzar.",
-        sorpresa: "🎉 Tu regalo es nuestro deseo de salud, paz, prosperidad y muchos logros compartidos."
-      },
-      {
-        titulo: "💻 Departamento de Sistemas",
-        mensaje: "Innovando, creando y conectando. Gracias por permitirnos acompañar su trabajo durante este año. ¡Felices fiestas!",
-        sorpresa: "💙 Departamento de Sistemas: siempre trabajando para conectar personas, servicios y oportunidades. ¡Feliz Navidad y próspero Año Nuevo!"
-      }
-    ];
-
     const welcome = document.getElementById("welcome");
     const startButton = document.getElementById("start");
     const hud = document.getElementById("hud");
     const statusText = document.getElementById("status");
     const panel = document.getElementById("panel");
-    const title = document.getElementById("title");
-    const message = document.getElementById("message");
-    const surprise = document.getElementById("surprise");
-    const speechButton = document.getElementById("btn-speech");
-    const surpriseButton = document.getElementById("btn-surprise");
-    const help = document.getElementById("help");
     const errorBox = document.getElementById("error");
     const errorText = document.getElementById("error-text");
     const sceneEl = document.querySelector("#ar-scene");
+    const target0 = document.querySelector("#target-0");
 
-    let currentTarget = null;
     let cameraStarted = false;
-
-    function speak(text) {
-      if (!("speechSynthesis" in window)) {
-        message.textContent = "La voz automática no está disponible en este navegador.";
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "es-ES";
-      utterance.rate = 0.92;
-      utterance.pitch = 1.08;
-      utterance.volume = 1;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function showTarget(index) {
-      currentTarget = index;
-      const item = experiencias[index];
-      if (!item) return;
-
-      title.textContent = item.titulo;
-      message.textContent = item.mensaje;
-      surprise.textContent = "";
-      surprise.style.display = "none";
-
-      speechButton.disabled = false;
-      surpriseButton.disabled = false;
-
-      panel.style.display = "block";
-      help.style.display = "none";
-      statusText.textContent = "Adorno reconocido ✓";
-    }
-
-    function clearTarget(index) {
-      if (currentTarget !== index) return;
-
-      currentTarget = null;
-      panel.style.display = "none";
-      surprise.style.display = "none";
-
-      speechButton.disabled = true;
-      surpriseButton.disabled = true;
-
-      statusText.textContent = "Buscando adornos…";
-      help.style.display = "block";
-
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-    }
-
-    document.querySelectorAll("[mindar-image-target]").forEach((target, index) => {
-      target.addEventListener("targetFound", () => showTarget(index));
-      target.addEventListener("targetLost", () => clearTarget(index));
-    });
-
-    speechButton.addEventListener("click", () => {
-      if (currentTarget === null) return;
-      speak(experiencias[currentTarget].mensaje);
-    });
-
-    surpriseButton.addEventListener("click", () => {
-      if (currentTarget === null) return;
-      surprise.textContent = experiencias[currentTarget].sorpresa;
-      surprise.style.display = "block";
-      speak(experiencias[currentTarget].sorpresa);
-    });
 
     function showFatalError(msg) {
       welcome.style.display = "none";
       hud.style.display = "none";
-      help.style.display = "none";
       errorText.textContent = msg;
       errorBox.style.display = "flex";
       startButton.disabled = false;
-      startButton.textContent = "📷 INICIAR EXPERIENCIA";
+      startButton.textContent = "📷 INICIAR CÁMARA";
     }
+
+    target0.addEventListener("targetFound", () => {
+      console.log("targetFound en targetIndex 0");
+      panel.style.display = "block";
+      statusText.textContent = "Marcador 0 detectado ✓";
+    });
+
+    target0.addEventListener("targetLost", () => {
+      console.log("targetLost en targetIndex 0");
+      panel.style.display = "none";
+      statusText.textContent = "Buscando marcador 0…";
+    });
 
     startButton.addEventListener("click", async () => {
       if (cameraStarted) return;
 
       if (!window.isSecureContext) {
-        showFatalError(
-          "El navegador bloquea la cámara fuera de HTTPS o localhost. Abre la página en https:// o en http://localhost."
-        );
+        showFatalError("Usa HTTPS o http://localhost para habilitar la cámara.");
         return;
       }
 
@@ -588,40 +259,26 @@
 
         const arSystem = sceneEl.systems["mindar-image-system"];
         if (!arSystem) {
-          throw new Error(
-            "No se encontró el sistema MindAR. Revisa que A-Frame y MindAR hayan cargado sin errores de red."
-          );
+          throw new Error("mindar-image-system no disponible.");
         }
 
         welcome.style.display = "none";
         hud.style.display = "block";
-        help.style.display = "block";
         statusText.textContent = "Iniciando cámara...";
 
         await arSystem.start();
-
         cameraStarted = true;
-        statusText.textContent = "Cámara lista · busca un adorno";
+        statusText.textContent = "Cámara lista · apunta al marcador 0";
       } catch (err) {
-        console.error("Error iniciando Navidad AR 4.0:", err);
-        const detail = err && err.message ? ` (${err.message})` : "";
-        showFatalError(
-          "No se pudo iniciar la cámara. Revisa los permisos del navegador, la conexión a Internet y que ./marcadores.mind exista." + detail
-        );
+        console.error(err);
+        showFatalError(err && err.message ? err.message : "No se pudo iniciar la cámara.");
       }
     });
 
-    sceneEl.addEventListener("arReady", () => {
-      statusText.textContent = "Cámara lista · busca un adorno";
-    });
-
     sceneEl.addEventListener("arError", (event) => {
-      console.error("Error de MindAR:", event.detail || event);
-      showFatalError(
-        "MindAR reportó un error al iniciar. Comprueba que ./marcadores.mind sea válido y esté accesible."
-      );
+      console.error("arError:", event.detail || event);
+      showFatalError("Error de MindAR al cargar marcadores.mind o la cámara.");
     });
   </script>
-
 </body>
 </html>
