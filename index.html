@@ -267,15 +267,14 @@
       </h1>
       <p class="subtitle">
         Explora una Navidad interactiva en realidad aumentada.
-        Apunta la cámara a cualquiera de las 7 imágenes y
-        descubre cada personaje en 3D con su mensaje y sorpresa.
+        Apunta la cámara a cualquiera de las imágenes y
+        descubre cada personaje en 3D.
       </p>
       <button id="start" class="primary">
         🚀 INICIAR MUNDO VIRTUAL
       </button>
       <p class="small-note">
-        Permite el acceso a la cámara. Requiere HTTPS o localhost
-        y un navegador móvil actualizado.
+        Permite el acceso a la cámara.
       </p>
     </div>
   </div>
@@ -322,7 +321,7 @@
   <a-scene
     id="ar-scene"
     mindar-image="
-      imageTargetSrc: ./marcadores.mind;
+      imageTargetSrc: ./marcadores/marcadores.mind;
       autoStart: false;
       maxTrack: 1;
       uiLoading: no;
@@ -339,13 +338,13 @@
 
     <!-- 7 MODELOS 3D -->
     <a-assets timeout="25000">
-      <a-asset-item id="model-nieve" src="./nieve.glb"></a-asset-item>
-      <a-asset-item id="model-nacimiento" src="./nacimiento.glb"></a-asset-item>
-      <a-asset-item id="model-pinguino" src="./pinguino.glb"></a-asset-item>
-      <a-asset-item id="model-galleta" src="./galleta.glb"></a-asset-item>
-      <a-asset-item id="model-oso" src="./oso.glb"></a-asset-item>
-      <a-asset-item id="model-reno" src="./reno.glb"></a-asset-item>
-      <a-asset-item id="model-santa" src="./santa.glb"></a-asset-item>
+      <a-asset-item id="model-nieve" src="./modelos/nieve.glb"></a-asset-item>
+      <a-asset-item id="model-nacimiento" src="./modelos/nacimiento.glb"></a-asset-item>
+      <a-asset-item id="model-pinguino" src="./modelos/pinguino.glb"></a-asset-item>
+      <a-asset-item id="model-galleta" src="./modelos/galleta.glb"></a-asset-item>
+      <a-asset-item id="model-oso" src="./modelos/oso.glb"></a-asset-item>
+      <a-asset-item id="model-reno" src="./modelos/reno.glb"></a-asset-item>
+      <a-asset-item id="model-santa" src="./modelos/santa.glb"></a-asset-item>
     </a-assets>
 
     <!-- ILUMINACIÓN Y CÁMARA -->
