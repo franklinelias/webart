@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b2852">
-  <title>Navidad AR 4.0 | Departamento de Sistemas</title>
+  <title>Navidad AR 4.0 | Departamento de Sistemas GMPPP</title>
 
   <!-- Librerías -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
@@ -27,20 +27,33 @@
       height: 100%;
       overflow: hidden;
       font-family: Arial, Helvetica, sans-serif;
-      background: #07172e;
+      background: transparent;
       color: var(--blanco);
     }
 
-    a-scene {
-     position: fixed !important;
-     top: 0;
-     left: 0;
-     width: 100%;
-     height: 100%;
-     z-index: 1;
+    /* Asegura que el video de la cámara de MindAR quede visible detrás del canvas 3D */
+    video {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      z-index: 0 !important;
     }
+
+    a-scene {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: transparent !important;
+    }
+
     a-scene canvas {
-     background: transparent !important;
+      background: transparent !important;
     }
 
     .screen {
@@ -248,74 +261,48 @@
   <!-- BIENVENIDA -->
   <div id="welcome" class="screen">
     <div class="welcome-card">
-
       <div class="brand">DEPARTAMENTO DE SISTEMAS GAMP</div>
-
       <div class="tree">🎄</div>
-
       <h1>
         NAVIDAD<br>
         <span style="color:#65c8ff">AR 4.0</span>
       </h1>
-
       <p class="subtitle">
         ¡Escanea la magia! Apunta la cámara a cualquiera
         de los cinco adornos navideños y descubre una
         sorpresa en realidad aumentada.
       </p>
-
       <button id="start" class="primary">
         📷 INICIAR EXPERIENCIA
       </button>
-
       <p class="small-note">
         Se necesita permitir el acceso a la cámara.
-        Abre esta página mediante HTTPS y utiliza
+        Abre esta página mediante HTTPS o localhost y utiliza
         un navegador móvil actualizado.
       </p>
-
     </div>
   </div>
 
   <!-- INFORMACIÓN SUPERIOR -->
   <div id="hud">
     <div class="hud-bar">
-
       <div>
         <div class="hud-brand">NAVIDAD AR 4.0</div>
-        <div style="font-size:12px">
-          Departamento de Sistemas
-        </div>
+        <div style="font-size:12px">Departamento de Sistemas</div>
       </div>
-
       <div id="status">Buscando adornos…</div>
-
     </div>
   </div>
 
   <!-- PANEL INTERACTIVO -->
   <div id="panel">
-
     <h2 id="title">🎄 ¡Imagen reconocida!</h2>
-
-    <p id="message">
-      Descubre el saludo navideño.
-    </p>
-
+    <p id="message">Descubre el saludo navideño.</p>
     <div class="actions">
-
-      <button id="btn-speech" disabled>
-        🔊 Escuchar saludo
-      </button>
-
-      <button id="btn-surprise" disabled>
-        🎁 Sorpresa
-      </button>
-
+      <button id="btn-speech" disabled>🔊 Escuchar saludo</button>
+      <button id="btn-surprise" disabled>🎁 Sorpresa</button>
     </div>
-
     <p id="surprise"></p>
-
   </div>
 
   <div id="help">
@@ -324,26 +311,18 @@
 
   <!-- MENSAJE DE ERROR -->
   <div id="error">
-
     <div class="box">
-
       <h2>No se pudo iniciar la cámara</h2>
-
       <p id="error-text">
         Verifica los permisos de cámara y que la página
-        esté publicada mediante HTTPS.
+        esté publicada mediante HTTPS o localhost.
       </p>
-
-      <button onclick="location.reload()">
-        Volver a intentar
-      </button>
-
+      <button onclick="location.reload()">Volver a intentar</button>
     </div>
-
   </div>
 
   <!-- ESCENA DE REALIDAD AUMENTADA -->
-  <a-scene embedded
+  <a-scene
     id="ar-scene"
     mindar-image="
       imageTargetSrc: ./marcadores.mind;
@@ -356,50 +335,25 @@
       filterBeta: 0.001
     "
     color-space="sRGB"
-    renderer="colorManagement: true, physicallyCorrectLights"
+    renderer="colorManagement: true"
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false"
     loading-screen="enabled: false">
 
     <!-- MODELOS 3D -->
     <a-assets timeout="20000">
-
-      <a-asset-item
-        id="model-santa"
-        src="./modelos/santa.glb">
-      </a-asset-item>
-
-      <a-asset-item
-        id="model-reno"
-        src="./modelos/reno.glb">
-      </a-asset-item>
-
-      <a-asset-item
-        id="model-arbol"
-        src="./modelos/arbol.glb">
-      </a-asset-item>
-
-      <a-asset-item
-        id="model-regalo"
-        src="./modelos/regalo.glb">
-      </a-asset-item>
-
-      <a-asset-item
-        id="model-muneco"
-        src="./modelos/muneco.glb">
-      </a-asset-item>
-
+      <a-asset-item id="model-santa" src="./modelos/santa.glb"></a-asset-item>
+      <a-asset-item id="model-reno" src="./modelos/reno.glb"></a-asset-item>
+      <a-asset-item id="model-arbol" src="./modelos/arbol.glb"></a-asset-item>
+      <a-asset-item id="model-regalo" src="./modelos/regalo.glb"></a-asset-item>
+      <a-asset-item id="model-muneco" src="./modelos/muneco.glb"></a-asset-item>
     </a-assets>
 
     <!-- CÁMARA -->
-    <a-camera
-      position="0 0 0"
-      look-controls="enabled: false">
-    </a-camera>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
     <!-- MARCADOR 1: PAPÁ NOEL -->
     <a-entity mindar-image-target="targetIndex: 0">
-
       <a-gltf-model
         src="#model-santa"
         position="0 0 0"
@@ -414,12 +368,10 @@
           loop: true;
           easing: easeInOutSine">
       </a-gltf-model>
-
     </a-entity>
 
     <!-- MARCADOR 2: RENO -->
     <a-entity mindar-image-target="targetIndex: 1">
-
       <a-gltf-model
         src="#model-reno"
         position="0 0 0"
@@ -434,12 +386,10 @@
           loop: true;
           easing: easeInOutSine">
       </a-gltf-model>
-
     </a-entity>
 
     <!-- MARCADOR 3: ÁRBOL -->
     <a-entity mindar-image-target="targetIndex: 2">
-
       <a-gltf-model
         src="#model-arbol"
         position="0 0 0"
@@ -453,12 +403,10 @@
           dur: 2200;
           loop: true">
       </a-gltf-model>
-
     </a-entity>
 
     <!-- MARCADOR 4: REGALO -->
     <a-entity mindar-image-target="targetIndex: 3">
-
       <a-gltf-model
         src="#model-regalo"
         position="0 0 0"
@@ -472,12 +420,10 @@
           dur: 1000;
           loop: true">
       </a-gltf-model>
-
     </a-entity>
 
     <!-- MARCADOR 5: MUÑECO -->
     <a-entity mindar-image-target="targetIndex: 4">
-
       <a-gltf-model
         src="#model-muneco"
         position="0 0 0"
@@ -491,55 +437,38 @@
           dur: 1400;
           loop: true">
       </a-gltf-model>
-
     </a-entity>
 
   </a-scene>
 
   <script>
-
-    // ==========================================
-    // MENSAJES DE LAS CINCO EXPERIENCIAS
-    // ==========================================
-
     const experiencias = [
-
       {
         titulo: "🎅 ¡Llegó Papá Noel!",
         mensaje: "Desde el Departamento de Sistemas les deseamos una Feliz Navidad, llena de alegría, paz y unión familiar.",
         sorpresa: "✨ Que la magia de estas fiestas ilumine sus hogares y que el nuevo año llegue con grandes oportunidades."
       },
-
       {
         titulo: "🦌 ¡Rodolfo está aquí!",
         mensaje: "¡Ho, ho, ho! Que nunca falten motivos para sonreír y compartir. ¡Felices fiestas!",
         sorpresa: "🔴 Dato navideño: hasta la nariz más pequeña puede iluminar el camino de todo un equipo."
       },
-
       {
         titulo: "🎄 La magia del árbol",
         mensaje: "Que la luz de la Navidad renueve la esperanza y nos inspire a construir un año mejor.",
         sorpresa: "⭐ Que cada nuevo proyecto florezca con creatividad, colaboración e innovación."
       },
-
       {
         titulo: "🎁 ¡Un regalo para ti!",
         mensaje: "La tecnología nos conecta, pero el compromiso y la colaboración nos hacen avanzar.",
         sorpresa: "🎉 Tu regalo es nuestro deseo de salud, paz, prosperidad y muchos logros compartidos."
       },
-
       {
         titulo: "💻 Departamento de Sistemas",
         mensaje: "Innovando, creando y conectando. Gracias por permitirnos acompañar su trabajo durante este año. ¡Felices fiestas!",
         sorpresa: "💙 Departamento de Sistemas: siempre trabajando para conectar personas, servicios y oportunidades. ¡Feliz Navidad y próspero Año Nuevo!"
       }
-
     ];
-
-
-    // ==========================================
-    // ELEMENTOS HTML
-    // ==========================================
 
     const welcome = document.getElementById("welcome");
     const startButton = document.getElementById("start");
@@ -556,59 +485,31 @@
     const errorText = document.getElementById("error-text");
     const sceneEl = document.querySelector("#ar-scene");
 
-
-    // ==========================================
-    // VARIABLES
-    // ==========================================
-
     let currentTarget = null;
     let cameraStarted = false;
 
-
-    // ==========================================
-    // VOZ SINTÉTICA
-    // ==========================================
-
     function speak(text) {
-
       if (!("speechSynthesis" in window)) {
-
-        message.textContent =
-          "La voz automática no está disponible en este navegador.";
-
+        message.textContent = "La voz automática no está disponible en este navegador.";
         return;
       }
 
       window.speechSynthesis.cancel();
-
-      const utterance =
-        new SpeechSynthesisUtterance(text);
-
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "es-ES";
       utterance.rate = 0.92;
       utterance.pitch = 1.08;
       utterance.volume = 1;
-
       window.speechSynthesis.speak(utterance);
-
     }
 
-
-    // ==========================================
-    // CUANDO SE RECONOCE UN MARCADOR
-    // ==========================================
-
     function showTarget(index) {
-
       currentTarget = index;
-
       const item = experiencias[index];
-
       if (!item) return;
 
       title.textContent = item.titulo;
       message.textContent = item.mensaje;
-
       surprise.textContent = "";
       surprise.style.display = "none";
 
@@ -617,22 +518,13 @@
 
       panel.style.display = "block";
       help.style.display = "none";
-
       statusText.textContent = "Adorno reconocido ✓";
-
     }
 
-
-    // ==========================================
-    // CUANDO SE PIERDE UN MARCADOR
-    // ==========================================
-
     function clearTarget(index) {
-
       if (currentTarget !== index) return;
 
       currentTarget = null;
-
       panel.style.display = "none";
       surprise.style.display = "none";
 
@@ -640,181 +532,95 @@
       surpriseButton.disabled = true;
 
       statusText.textContent = "Buscando adornos…";
-
       help.style.display = "block";
 
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
-
     }
 
-
-    // ==========================================
-    // EVENTOS DE LOS CINCO MARCADORES
-    // ==========================================
-
-    document
-      .querySelectorAll("[mindar-image-target]")
-      .forEach((target, index) => {
-
-        target.addEventListener("targetFound", () => {
-          showTarget(index);
-        });
-
-        target.addEventListener("targetLost", () => {
-          clearTarget(index);
-        });
-
-      });
-
-
-    // ==========================================
-    // BOTÓN ESCUCHAR SALUDO
-    // ==========================================
+    document.querySelectorAll("[mindar-image-target]").forEach((target, index) => {
+      target.addEventListener("targetFound", () => showTarget(index));
+      target.addEventListener("targetLost", () => clearTarget(index));
+    });
 
     speechButton.addEventListener("click", () => {
-
       if (currentTarget === null) return;
-
       speak(experiencias[currentTarget].mensaje);
-
     });
-
-
-    // ==========================================
-    // BOTÓN SORPRESA
-    // ==========================================
 
     surpriseButton.addEventListener("click", () => {
-
       if (currentTarget === null) return;
-
-      surprise.textContent =
-        experiencias[currentTarget].sorpresa;
-
+      surprise.textContent = experiencias[currentTarget].sorpresa;
       surprise.style.display = "block";
-
       speak(experiencias[currentTarget].sorpresa);
-
     });
 
-
-    // ==========================================
-    // INICIALIZACIÓN DE CÁMARA Y MINDAR
-    // ==========================================
+    function showFatalError(msg) {
+      welcome.style.display = "none";
+      hud.style.display = "none";
+      help.style.display = "none";
+      errorText.textContent = msg;
+      errorBox.style.display = "flex";
+      startButton.disabled = false;
+      startButton.textContent = "📷 INICIAR EXPERIENCIA";
+    }
 
     startButton.addEventListener("click", async () => {
-
       if (cameraStarted) return;
+
+      if (!window.isSecureContext) {
+        showFatalError(
+          "El navegador bloquea la cámara fuera de HTTPS o localhost. Abre la página en https:// o en http://localhost."
+        );
+        return;
+      }
 
       startButton.disabled = true;
       startButton.textContent = "Iniciando cámara...";
 
       try {
-
-        // Esperar a que A-Frame termine de cargar.
         if (!sceneEl.hasLoaded) {
-
-          await new Promise(resolve => {
-
-            sceneEl.addEventListener(
-              "loaded",
-              resolve,
-              { once: true }
-            );
-
+          await new Promise((resolve) => {
+            sceneEl.addEventListener("loaded", resolve, { once: true });
           });
-
         }
 
-        // Obtener el sistema MindAR.
-        const arSystem =
-          sceneEl.systems["mindar-image-system"];
-
+        const arSystem = sceneEl.systems["mindar-image-system"];
         if (!arSystem) {
-
           throw new Error(
-            "No se encontró el sistema MindAR. Comprueba que las librerías se hayan cargado correctamente."
+            "No se encontró el sistema MindAR. Revisa que A-Frame y MindAR hayan cargado sin errores de red."
           );
-
         }
 
-        // Mostrar interfaz de escaneo.
         welcome.style.display = "none";
         hud.style.display = "block";
         help.style.display = "block";
-
         statusText.textContent = "Iniciando cámara...";
 
-        // Iniciar MindAR una sola vez.
-        // autoStart está desactivado en a-scene.
         await arSystem.start();
 
         cameraStarted = true;
-
-        statusText.textContent =
-          "Cámara lista. Busca un adorno.";
-
+        statusText.textContent = "Cámara lista · busca un adorno";
       } catch (err) {
-
-        console.error(
-          "Error iniciando Navidad AR 4.0:",
-          err
+        console.error("Error iniciando Navidad AR 4.0:", err);
+        const detail = err && err.message ? ` (${err.message})` : "";
+        showFatalError(
+          "No se pudo iniciar la cámara. Revisa los permisos del navegador, la conexión a Internet y que ./marcadores.mind exista." + detail
         );
-
-        errorText.textContent =
-          err && err.message
-            ? err.message
-            : "No se pudo iniciar la cámara. Revisa los permisos del navegador.";
-
-        errorBox.style.display = "flex";
-
-        startButton.disabled = false;
-
-        startButton.textContent =
-          "📷 INICIAR EXPERIENCIA";
-
       }
-
     });
-
-
-    // ==========================================
-    // EVENTO: MINDAR LISTO
-    // ==========================================
 
     sceneEl.addEventListener("arReady", () => {
-
-      statusText.textContent =
-        "Cámara lista · busca un adorno";
-
+      statusText.textContent = "Cámara lista · busca un adorno";
     });
-
-
-    // ==========================================
-    // EVENTO: ERROR DE MINDAR
-    // ==========================================
 
     sceneEl.addEventListener("arError", (event) => {
-
-      console.error(
-        "Error de MindAR:",
-        event.detail || event
+      console.error("Error de MindAR:", event.detail || event);
+      showFatalError(
+        "MindAR reportó un error al iniciar. Comprueba que ./marcadores.mind sea válido y esté accesible."
       );
-
-      errorText.textContent =
-        "MindAR no pudo iniciar la experiencia. Comprueba marcadores.mind, los permisos de cámara y la conexión a Internet.";
-
-      errorBox.style.display = "flex";
-
-      startButton.disabled = false;
-
-      startButton.textContent =
-        "📷 INICIAR EXPERIENCIA";
-
     });
-
   </script>
 
 </body>
