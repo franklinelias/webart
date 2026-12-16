@@ -32,8 +32,15 @@
     }
 
     a-scene {
-      position: fixed !important;
-      inset: 0;
+     position: fixed !important;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     z-index: 1;
+    }
+    a-scene canvas {
+     background: transparent !important;
     }
 
     .screen {
@@ -242,7 +249,7 @@
   <div id="welcome" class="screen">
     <div class="welcome-card">
 
-      <div class="brand">DEPARTAMENTO DE SISTEMAS</div>
+      <div class="brand">DEPARTAMENTO DE SISTEMAS GAMP</div>
 
       <div class="tree">🎄</div>
 
@@ -336,7 +343,7 @@
   </div>
 
   <!-- ESCENA DE REALIDAD AUMENTADA -->
-  <a-scene
+  <a-scene embedded
     id="ar-scene"
     mindar-image="
       imageTargetSrc: ./marcadores.mind;
