@@ -10,6 +10,107 @@
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
+<script>
+AFRAME.registerComponent('drag-rotate', {
+  init: function () {
+    this.pointers = new Map();
+    this.lastX = 0;
+    this.lastY = 0;
+    this.initialDistance = 0;
+    this.initialScale = 0;
+    this.minScale = 2;
+    this.maxScale = 10;
+
+    const scene = this.el.sceneEl;
+
+    scene.addEventListener('renderstart', () => {
+      const canvas = scene.canvas;
+      canvas.style.touchAction = 'none';
+
+      const distance = (a, b) =>
+        Math.hypot(b.x - a.x, b.y - a.y);
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+
+        this.pointers.set(e.pointerId, {
+          x: e.clientX,
+          y: e.clientY
+        });
+
+        canvas.setPointerCapture(e.pointerId);
+
+        if (this.pointers.size === 1) {
+          this.lastX = e.clientX;
+          this.lastY = e.clientY;
+        }
+
+        if (this.pointers.size === 2) {
+          const p = [...this.pointers.values()];
+          this.initialDistance = distance(p[0], p[1]);
+          this.initialScale = this.el.object3D.scale.x;
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!this.pointers.has(e.pointerId)) return;
+
+        e.preventDefault();
+
+        this.pointers.set(e.pointerId, {
+          x: e.clientX,
+          y: e.clientY
+        });
+
+        // ZOOM CON DOS DEDOS
+        if (this.pointers.size === 2) {
+          const p = [...this.pointers.values()];
+          const currentDistance = distance(p[0], p[1]);
+
+          if (this.initialDistance > 0) {
+            let scale = this.initialScale *
+              (currentDistance / this.initialDistance);
+
+            scale = Math.max(
+              this.minScale,
+              Math.min(this.maxScale, scale)
+            );
+
+            this.el.object3D.scale.set(scale, scale, scale);
+          }
+          return;
+        }
+
+        // ROTACIÓN CON UN DEDO
+        if (this.pointers.size === 1) {
+          const dx = e.clientX - this.lastX;
+          const dy = e.clientY - this.lastY;
+
+          this.el.object3D.rotation.y += dx * 0.01;
+          this.el.object3D.rotation.x += dy * 0.01;
+
+          this.lastX = e.clientX;
+          this.lastY = e.clientY;
+        }
+      });
+
+      const finish = (e) => {
+        this.pointers.delete(e.pointerId);
+
+        if (this.pointers.size === 1) {
+          const p = [...this.pointers.values()][0];
+          this.lastX = p.x;
+          this.lastY = p.y;
+        }
+      };
+
+      canvas.addEventListener('pointerup', finish);
+      canvas.addEventListener('pointercancel', finish);
+    });
+  }
+});
+</script>
+
   <style>
     :root {
       --azul: #0b2852;
@@ -407,15 +508,19 @@
     </a-entity>
 
     <!-- TARGET 5: NIEVE -->
-    <a-entity mindar-image-target="targetIndex: 5">
-      <a-gltf-model
-        src="#model-nieve"
-        position="0 0 0"
-        rotation="0 0 0"
-        scale="5.8 5.8 5.8"
-        animation="property: rotation; from: 0 0 8; to: 0 0 16; dir: alternate; dur: 1500; loop: true; easing: easeInOutSine">
-      </a-gltf-model>
-    </a-entity>
+
+<!-- TARGET 5: NIEVE INTERACTIVO -->
+<a-entity mindar-image-target="targetIndex: 5">
+  <a-gltf-model
+    src="#model-nieve"
+    position="0 -0.3 0"
+    rotation="0 0 12"
+    scale="5.8 5.8 5.8"
+    drag-rotate>
+  </a-gltf-model>
+
+</a-entity>
+
 
   </a-scene>
 
