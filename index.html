@@ -274,7 +274,7 @@
         🚀 INICIAR MUNDO VIRTUAL
       </button>
       <p class="small-note">
-        Permite el acceso a la cámara.
+        Permite el acceso a la cámara de tu dispositivo.
       </p>
     </div>
   </div>
@@ -338,13 +338,12 @@
 
     <!-- 7 MODELOS 3D -->
     <a-assets timeout="25000">
-      <a-asset-item id="model-nieve" src="./modelos/nieve.glb"></a-asset-item>
-      <a-asset-item id="model-nacimiento" src="./modelos/nacimiento.glb"></a-asset-item>
-      <a-asset-item id="model-pinguino" src="./modelos/pinguino.glb"></a-asset-item>
-      <a-asset-item id="model-galleta" src="./modelos/galleta.glb"></a-asset-item>
-      <a-asset-item id="model-oso" src="./modelos/oso.glb"></a-asset-item>
+      <a-asset-item id="model-tren" src="./modelos/tren.glb"></a-asset-item>
       <a-asset-item id="model-reno" src="./modelos/reno.glb"></a-asset-item>
+      <a-asset-item id="model-arbol" src="./modelos/arbol.glb"></a-asset-item>
       <a-asset-item id="model-santa" src="./modelos/santa.glb"></a-asset-item>
+      <a-asset-item id="model-nacimiento" src="./modelos/nacimiento.glb"></a-asset-item>
+      <a-asset-item id="model-nieve" src="./modelos/nieve.glb"></a-asset-item>
     </a-assets>
 
     <!-- ILUMINACIÓN Y CÁMARA -->
@@ -352,10 +351,10 @@
     <a-light type="directional" position="0 2 2" intensity="1.2"></a-light>
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- TARGET 0: SANTA -->
+    <!-- TARGET 0: TREN -->
     <a-entity mindar-image-target="targetIndex: 0">
       <a-gltf-model
-        src="#model-santa"
+        src="#model-tren"
         position="0 0 0"
         rotation="0 0 0"
         scale="0.2 0.2 0.2"
@@ -363,10 +362,10 @@
       </a-gltf-model>
     </a-entity>
 
-    <!-- TARGET 1: NACIMIENTO -->
+    <!-- TARGET 1: RENO -->
     <a-entity mindar-image-target="targetIndex: 1">
       <a-gltf-model
-        src="#model-nacimiento"
+        src="#model-reno"
         position="0 0 0"
         rotation="0 0 0"
         scale="0.1 0.1 0.1"
@@ -374,10 +373,10 @@
       </a-gltf-model>
     </a-entity>
 
-    <!-- TARGET 2: NIEVE -->
+    <!-- TARGET 2: ARBOL -->
     <a-entity mindar-image-target="targetIndex: 2">
       <a-gltf-model
-        src="#model-nieve"
+        src="#model-arbol"
         position="0 0 0"
         rotation="0 0 0"
         scale="0.5 0.5 0.5"
@@ -385,10 +384,10 @@
       </a-gltf-model>
     </a-entity>
 
-    <!-- TARGET 3: GALLETA -->
+    <!-- TARGET 3: SANTA -->
     <a-entity mindar-image-target="targetIndex: 3">
       <a-gltf-model
-        src="#model-galleta"
+        src="#model-santa"
         position="0 0 0"
         rotation="0 0 0"
         scale="0.5 0.5 0.5"
@@ -396,10 +395,10 @@
       </a-gltf-model>
     </a-entity>
 
-    <!-- TARGET 4: OSO -->
+    <!-- TARGET 4: NACIMIENTO -->
     <a-entity mindar-image-target="targetIndex: 4">
       <a-gltf-model
-        src="#model-oso"
+        src="#model-nacimiento"
         position="0 0 0"
         rotation="0 0 0"
         scale="0.5 0.5 0.5"
@@ -407,25 +406,14 @@
       </a-gltf-model>
     </a-entity>
 
-    <!-- TARGET 5: RENO -->
+    <!-- TARGET 5: NIEVE -->
     <a-entity mindar-image-target="targetIndex: 5">
       <a-gltf-model
-        src="#model-reno"
+        src="#model-nieve"
         position="0 0 0"
         rotation="0 0 0"
         scale="0.5 0.5 0.5"
         animation="property: rotation; from: 0 -8 0; to: 0 8 0; dir: alternate; dur: 1500; loop: true; easing: easeInOutSine">
-      </a-gltf-model>
-    </a-entity>
-
-    <!-- TARGET 6: SANTA -->
-    <a-entity mindar-image-target="targetIndex: 6">
-      <a-gltf-model
-        src="#model-santa"
-        position="0 0 0"
-        rotation="0 0 0"
-        scale="0.5 0.5 0.5"
-        animation="property: position; from: 0 0 0; to: 0 0.12 0; dir: alternate; dur: 1200; loop: true; easing: easeInOutSine">
       </a-gltf-model>
     </a-entity>
 
@@ -434,7 +422,7 @@
   <script>
     const experiencias = [
       {
-        titulo: "⛄ ¡Llegó la magia de la nieve!",
+        titulo: "⛄ ¡Llegó la magia de la navidad!",
         mensaje: "Que la blancura y paz de esta Navidad cubran cada rincón de sus hogares.",
         sorpresa: "❄️ En el mundo virtual cada copo simboliza un nuevo comienzo lleno de alegría."
       },
@@ -457,11 +445,6 @@
         titulo: "🧸 ¡Un abrazo navideño!",
         mensaje: "Gracias por hacer de este año una experiencia de aprendizaje y colaboración.",
         sorpresa: "🌟 Que la calidez de estas fiestas acompañe a tu familia todo el año."
-      },
-      {
-        titulo: "🦌 ¡Rodolfo está aquí!",
-        mensaje: "¡Ho, ho, ho! Que la alegría y la energía positiva iluminen cada jornada.",
-        sorpresa: "🔴 ¡Felices fiestas y un próspero Año Nuevo de parte de Sistemas!"
       },
       {
         titulo: "🎅 ¡Papá Noel en el Mundo Virtual!",
